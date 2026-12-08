@@ -26,6 +26,8 @@ class SlowianieCharacterData extends foundry.abstract.TypeDataModel {
         umysl: new NumberField({ required: true, integer: true, initial: 0 }),
         zmysly: new NumberField({ required: true, integer: true, initial: 0 }),
       }),
+      curse: new StringField({ required: true, blank: true }),
+      talents: new StringField({ required: true, blank: true }),
       notes: new StringField({ required: true, blank: true }),
     };
   }
