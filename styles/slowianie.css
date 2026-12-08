@@ -1,0 +1,596 @@
+.slowianie-rpg.sheet.actor {
+  min-width: 0;
+}
+
+.slowianie-rpg.sheet.actor .window-content {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.slowianie-sheet {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  gap: 14px;
+  padding: 14px;
+  min-width: 0;
+  min-height: 0;
+  color: #24231f;
+  font-family: "Signika", sans-serif;
+  background: #fffdf8;
+  border: 1px solid #24231f;
+  overflow: auto;
+  container-type: inline-size;
+}
+
+.sheet-title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 5px 8px;
+  border-top: 3px double #24231f;
+  border-bottom: 3px double #24231f;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.sheet-title::before,
+.sheet-title::after {
+  width: 7px;
+  height: 7px;
+  border: 1px solid #24231f;
+  content: "";
+  transform: rotate(45deg);
+}
+
+.sheet-panel > h2,
+.panel-heading h2 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 5px 8px;
+  color: #fffdf8;
+  background: #24231f;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-align: center;
+}
+
+.sheet-panel > h2 {
+  margin: -1px -1px 10px;
+}
+
+.panel-heading h2 {
+  margin: 0;
+}
+
+.sheet-panel > h2::before,
+.sheet-panel > h2::after,
+.panel-heading h2::before,
+.panel-heading h2::after {
+  width: 6px;
+  height: 6px;
+  flex: 0 0 6px;
+  border: 1px solid #fffdf8;
+  content: "";
+  transform: rotate(45deg);
+}
+
+.sheet-header {
+  display: grid;
+  grid-template-columns: 118px minmax(0, 1fr);
+  gap: 14px;
+  align-items: stretch;
+}
+
+.profile-image {
+  width: 118px;
+  height: 142px;
+  border: 1px solid #24231f;
+  object-fit: cover;
+  cursor: pointer;
+}
+
+.identity-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.profile-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 12px;
+}
+
+.sheet-field {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.sheet-field input,
+.skill-row input,
+.skill-row select,
+.notes-panel textarea {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid #a69b84;
+  border-radius: 3px;
+  color: #24231f;
+  background: #fffdf6;
+}
+
+.sheet-field input,
+.skill-row input,
+.skill-row select {
+  height: 30px;
+  padding: 3px 6px;
+}
+
+.character-name input {
+  height: 38px;
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.sheet-columns {
+  display: grid;
+  grid-template-columns: minmax(190px, 0.72fr) minmax(0, 1.8fr);
+  gap: 14px;
+  align-items: start;
+}
+
+.sheet-column {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.sheet-panel {
+  min-width: 0;
+  padding: 10px;
+  border: 1px solid #6b675e;
+  background: #fffdf8;
+}
+
+.talent-heading {
+  align-items: stretch;
+}
+
+.talent-heading h2 {
+  flex: 1 1 auto;
+}
+
+.equipment-heading h2 {
+  flex: 1 1 auto;
+}
+
+.talent-list {
+  display: grid;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.talent-row {
+  display: grid;
+  grid-template-columns: minmax(110px, 0.8fr) minmax(0, 1.8fr) 28px;
+  gap: 8px;
+  align-items: start;
+  padding: 8px 0;
+  border-bottom: 1px solid #b8b4a9;
+}
+
+.talent-row textarea {
+  width: 100%;
+  min-width: 0;
+  min-height: 72px;
+  padding: 7px;
+  border: 1px solid #77736a;
+  color: #24231f;
+  background: #fff;
+  resize: vertical;
+}
+
+.legacy-talents {
+  margin-top: 12px;
+}
+
+.legacy-talents textarea {
+  min-height: 72px;
+  padding: 7px;
+  border: 1px solid #77736a;
+  color: #24231f;
+  background: #fff;
+  resize: vertical;
+}
+
+.equipment-list {
+  display: grid;
+  gap: 8px;
+}
+
+.equipment-row {
+  display: grid;
+  grid-template-columns: minmax(100px, 1fr) 58px 72px minmax(90px, 0.9fr) 28px;
+  gap: 8px;
+  align-items: start;
+  padding: 8px 0;
+  border-bottom: 1px solid #b8b4a9;
+}
+
+.equipment-description {
+  grid-column: 1 / -1;
+}
+
+.weapon-details {
+  grid-column: 1 / -1;
+  padding: 7px;
+  border: 1px solid #b8b4a9;
+}
+
+.weapon-details summary {
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.weapon-fields {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.weapon-fields select,
+.item-equipment-fields select {
+  width: 100%;
+  min-width: 0;
+  height: 30px;
+  padding: 3px 6px;
+  border: 1px solid #77736a;
+  border-radius: 0;
+  color: #24231f;
+  background: #fff;
+}
+
+.weapon-attack-button {
+  align-self: end;
+}
+
+.equipment-description textarea,
+.slowianie-item-sheet textarea {
+  width: 100%;
+  min-width: 0;
+  padding: 7px;
+  border: 1px solid #77736a;
+  color: #24231f;
+  background: #fff;
+  resize: vertical;
+}
+
+.empty-equipment {
+  margin: 8px 0 2px;
+  color: #4f4d47;
+  font-style: italic;
+}
+
+.slowianie-item-sheet {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px;
+  color: #24231f;
+  background: #fffdf8;
+  container-type: inline-size;
+}
+
+.item-name input {
+  height: 38px;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.item-description textarea {
+  min-height: 120px;
+}
+
+.item-equipment-fields {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.item-equipment-fields .item-description {
+  grid-column: 1 / -1;
+}
+
+.panel-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.panel-hint {
+  margin: 5px 0 9px;
+  color: #4f4d47;
+  font-size: 0.78rem;
+}
+
+.attribute-list {
+  display: grid;
+  gap: 7px;
+}
+
+.attribute-field {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 62px;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+}
+
+.attribute-field input,
+.roll-modifiers input {
+  height: 31px;
+  padding: 3px 6px;
+  border: 1px solid #77736a;
+  color: #24231f;
+  background: #fff;
+  text-align: center;
+}
+
+.roll-modifiers {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(120px, 1fr));
+  gap: 8px;
+  margin: 7px 0 10px;
+}
+
+.skill-list {
+  display: grid;
+  gap: 6px;
+}
+
+.skill-row {
+  display: grid;
+  grid-template-columns: minmax(80px, 1fr) minmax(85px, 0.75fr) 52px 50px 28px;
+  gap: 6px;
+  align-items: center;
+}
+
+.sheet-button,
+.icon-button {
+  min-height: 30px;
+  border: 1px solid #24231f;
+  color: #fffdf8;
+  background: #24231f;
+  cursor: pointer;
+}
+
+.sheet-button:hover,
+.icon-button:hover {
+  background: #4a4842;
+}
+
+.roll-button {
+  font-weight: 700;
+}
+
+.icon-button {
+  padding: 0;
+  font-size: 1.15rem;
+}
+
+.empty-skills {
+  margin: 8px 0 2px;
+  color: #4f4d47;
+  font-style: italic;
+}
+
+.notes-panel textarea {
+  min-height: 94px;
+  margin-top: 8px;
+  padding: 7px;
+  resize: vertical;
+}
+
+.traits-panel textarea {
+  width: 100%;
+  min-width: 0;
+  min-height: 72px;
+  padding: 7px;
+  border: 1px solid #77736a;
+  color: #24231f;
+  background: #fff;
+  resize: vertical;
+}
+
+.sheet-field input,
+.skill-row input,
+.skill-row select,
+.notes-panel textarea {
+  border: 1px solid #77736a;
+  border-radius: 0;
+  background: #fff;
+}
+
+.notes-panel textarea {
+  width: 100%;
+}
+
+.slowianie-roll-card {
+  display: grid;
+  gap: 8px;
+}
+
+.slowianie-roll-card h3,
+.slowianie-roll-card h4,
+.slowianie-roll-card p {
+  margin: 0;
+}
+
+.slowianie-roll-columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.slowianie-roll-result {
+  font-size: 1.1rem;
+}
+
+.slowianie-roll-result.is-success {
+  color: #28723c;
+}
+
+.slowianie-roll-result.is-failure {
+  color: #9b302b;
+}
+
+.slowianie-roll-note {
+  color: #4f4d47;
+  font-size: 0.85rem;
+}
+
+@container (max-width: 760px) {
+  .slowianie-rpg.sheet.actor {
+    min-width: 0;
+  }
+
+  .sheet-columns {
+    grid-template-columns: 1fr;
+  }
+
+  .talent-row {
+    grid-template-columns: minmax(0, 1fr) 25px;
+  }
+
+  .talent-row label:first-child {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .talent-row label:nth-child(2) {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+
+  .talent-row .icon-button {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .equipment-row {
+    grid-template-columns: minmax(90px, 1fr) 58px 68px minmax(80px, 0.8fr) 25px;
+    gap: 5px;
+  }
+}
+
+@container (max-width: 520px) {
+  .sheet-header {
+    grid-template-columns: 72px minmax(0, 1fr);
+    gap: 8px;
+  }
+
+  .profile-image {
+    width: 72px;
+    height: 96px;
+  }
+
+  .profile-grid,
+  .roll-modifiers {
+    grid-template-columns: 1fr;
+  }
+
+  .skill-row {
+    grid-template-columns: minmax(0, 1fr) 50px 48px;
+  }
+
+  .skill-name {
+    grid-column: 1 / 3;
+    grid-row: 1;
+  }
+
+  .skill-attribute {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .skill-value {
+    grid-column: 2;
+    grid-row: 2;
+  }
+
+  .skill-row .roll-button {
+    grid-column: 3;
+    grid-row: 2;
+  }
+
+  .skill-row .icon-button {
+    grid-column: 3;
+    grid-row: 1;
+  }
+
+  .equipment-row {
+    grid-template-columns: minmax(0, 1fr) 58px 25px;
+    gap: 5px;
+  }
+
+  .equipment-name {
+    grid-column: 1 / 3;
+    grid-row: 1;
+  }
+
+  .equipment-quantity {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .equipment-weight {
+    grid-column: 2;
+    grid-row: 2;
+  }
+
+  .equipment-price {
+    grid-column: 1 / -1;
+    grid-row: 3;
+  }
+
+  .equipment-row .icon-button {
+    grid-column: 3;
+    grid-row: 1;
+  }
+
+  .equipment-description {
+    grid-column: 1 / -1;
+    grid-row: 4;
+  }
+
+  .weapon-fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .item-equipment-fields {
+    grid-template-columns: 1fr;
+  }
+
+  .item-equipment-fields .item-description {
+    grid-column: 1;
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "TYPES": {
+    "Actor": {
+      "character": "Postać"
+    },
+    "Item": {
+      "skill": "Umiejętność",
+      "talent": "Talent",
+      "equipment": "Wyposażenie"
+    }
+  },
+  "SLOWIANIE": {
+    "Actor": {
+      "Character": "Postać"
+    },
+    "Item": {
+      "Skill": "Umiejętność"
+    },
+    "Attributes": {
+      "krzepa": "Krzepa",
+      "zrecznosc": "Zręczność",
+      "duch": "Duch",
+      "umysl": "Umysł",
+      "zmysly": "Zmysły"
+    },
+    "Roll": {
+      "Title": "Test zwyczajny",
+      "Success": "Sukces",
+      "Failure": "Porażka",
+      "Player": "Rzut gracza",
+      "GameMaster": "Rzut MG",
+      "Tie": "Wynik równy lub wyższy oznacza sukces."
+    }
+  }
+}

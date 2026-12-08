@@ -1,0 +1,41 @@
+{
+  "id": "slowianie-rpg",
+  "title": "Słowianie RPG — karta postaci i testy",
+  "description": "Nieoficjalny system Foundry VTT z kartą postaci i mechaniką testu 2k6.",
+  "version": "0.1.7",
+  "url": "https://github.com/zygmuntdanczuk-jpg/slowianie-rpg",
+  "manifest": "https://raw.githubusercontent.com/zygmuntdanczuk-jpg/slowianie-rpg/main/system.json",
+  "download": "https://github.com/zygmuntdanczuk-jpg/slowianie-rpg/archive/refs/heads/main.zip",
+  "compatibility": {
+    "minimum": 14,
+    "verified": 14
+  },
+  "documentTypes": {
+    "Actor": {
+      "character": {}
+    },
+    "Item": {
+      "skill": {},
+      "talent": {},
+      "equipment": {}
+    }
+  },
+  "authors": [
+    {
+      "name": "Community"
+    }
+  ],
+  "esmodules": [
+    "scripts/slowianie.js"
+  ],
+  "styles": [
+    "styles/slowianie.css"
+  ],
+  "languages": [
+    {
+      "lang": "pl",
+      "name": "Polski",
+      "path": "lang/pl.json"
+    }
+  ]
+}
