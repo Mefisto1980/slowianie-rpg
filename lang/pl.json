@@ -1,4 +1,14 @@
 {
+  "TYPES": {
+    "Actor": {
+      "character": "Postać"
+    },
+    "Item": {
+      "skill": "Umiejętność",
+      "talent": "Talent",
+      "equipment": "Wyposażenie"
+    }
+  },
   "SLOWIANIE": {
     "Actor": {
       "Character": "Postać"
