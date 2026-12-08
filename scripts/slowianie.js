@@ -46,6 +46,14 @@ class SlowianieSkillData extends foundry.abstract.TypeDataModel {
   }
 }
 
+class SlowianieTalentData extends foundry.abstract.TypeDataModel {
+  static defineSchema() {
+    return {
+      description: new StringField({ required: true, blank: true }),
+    };
+  }
+}
+
 function slowianieEscapeHtml(value) {
   return String(value)
     .replaceAll("&", "&amp;")
@@ -84,6 +92,24 @@ async function deleteSkill(event, target) {
   event.preventDefault();
   const itemId = target.dataset.itemId;
   if (!itemId || !window.confirm("Usunąć tę umiejętność z karty postaci?")) return;
+  await this.actor.deleteEmbeddedDocuments("Item", [itemId]);
+}
+
+async function addTalent(event, target) {
+  event.preventDefault();
+  await this.actor.createEmbeddedDocuments("Item", [{
+    name: "Nowy talent",
+    type: "talent",
+    system: {
+      description: "",
+    },
+  }]);
+}
+
+async function deleteTalent(event, target) {
+  event.preventDefault();
+  const itemId = target.dataset.itemId;
+  if (!itemId || !window.confirm("Usunąć ten talent z karty postaci?")) return;
   await this.actor.deleteEmbeddedDocuments("Item", [itemId]);
 }
 
@@ -188,6 +214,20 @@ class SlowianieCharacterSheet extends SlowianieCharacterSheetBase {
           slowianieReportError("Nie udało się usunąć umiejętności.", error);
         }
       },
+      addTalent: async function (event, target) {
+        try {
+          await addTalent.call(this, event, target);
+        } catch (error) {
+          slowianieReportError("Nie udało się dodać talentu.", error);
+        }
+      },
+      deleteTalent: async function (event, target) {
+        try {
+          await deleteTalent.call(this, event, target);
+        } catch (error) {
+          slowianieReportError("Nie udało się usunąć talentu.", error);
+        }
+      },
       rollSkill: async function (event, target) {
         try {
           await rollSkill.call(this, event, target);
@@ -224,6 +264,14 @@ class SlowianieCharacterSheet extends SlowianieCharacterSheetBase {
         value: item.system.value ?? 0,
         attribute: item.system.attribute ?? "krzepa",
       }));
+    context.talents = this.actor.items
+      .filter((item) => item.type === "talent")
+      .map((item) => ({
+        id: item.id,
+        name: item.name,
+        description: item.system.description ?? "",
+      }));
+    context.legacyTalents = this.actor.system.talents;
     context.isGM = game.user.isGM;
     context.editable = this.isEditable;
     return context;
@@ -235,6 +283,7 @@ Hooks.once("init", () => {
   CONFIG.Item.dataModels = CONFIG.Item.dataModels || {};
   CONFIG.Actor.dataModels.character = SlowianieCharacterData;
   CONFIG.Item.dataModels.skill = SlowianieSkillData;
+  CONFIG.Item.dataModels.talent = SlowianieTalentData;
 
   foundry.applications.apps.DocumentSheetConfig.registerSheet(
     foundry.documents.Actor,
