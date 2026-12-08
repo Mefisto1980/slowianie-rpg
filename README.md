@@ -31,3 +31,5 @@ Na karcie wybierz umiejętność i kliknij **Rzuć**. Premię gracza i karę MG 
 Jeśli postać ma talenty zapisane wcześniej jako wielowierszowa lista, pozostają widoczne na karcie pod nową listą. Można je przepisać do osobnych wpisów, a następnie usunąć starą listę.
 
 Treść, której nie ma w pakiecie, należy wprowadzać samodzielnie. Projekt nie importuje ani nie przetwarza podręcznika PDF.
+
+Zawartość karty przewija się w pionie i poziomie, gdy nie mieści się w oknie.
