@@ -8,6 +8,13 @@ const SLOWIANIE_ATTRIBUTES = [
   { key: "zmysly", label: "Zmysły" },
 ];
 
+const SLOWIANIE_DAMAGE_MODES = {
+  melee: "W zwarciu",
+  ranged: "Dystansowa",
+  thrown: "Rzucana",
+};
+const SLOWIANIE_DAMAGE_DICE = ["1d4", "1d6", "1d8", "1d10", "1d12", "2d6"];
+
 const { NumberField, SchemaField, StringField } = foundry.data.fields;
 
 class SlowianieCharacterData extends foundry.abstract.TypeDataModel {
@@ -61,6 +68,25 @@ class SlowianieEquipmentData extends foundry.abstract.TypeDataModel {
       quantity: new NumberField({ required: true, integer: true, min: 0, initial: 1 }),
       weight: new NumberField({ required: true, min: 0, initial: 0 }),
       price: new StringField({ required: true, blank: true }),
+      attackSkill: new StringField({ required: true, blank: true }),
+      attackBonus: new NumberField({ required: true, integer: true, initial: 0 }),
+      damageMode: new StringField({
+        required: true,
+        options: Object.keys(SLOWIANIE_DAMAGE_MODES),
+        initial: "melee",
+      }),
+      damageDie: new StringField({
+        required: true,
+        options: SLOWIANIE_DAMAGE_DICE,
+        initial: "1d6",
+      }),
+      projectileDie: new StringField({
+        required: true,
+        options: SLOWIANIE_DAMAGE_DICE,
+        initial: "1d6",
+      }),
+      damageBonus: new NumberField({ required: true, integer: true, initial: 0 }),
+      range: new NumberField({ required: true, min: 0, initial: 0 }),
     };
   }
 }
@@ -180,6 +206,211 @@ async function deleteEquipment(event, target) {
   await this.actor.deleteEmbeddedDocuments("Item", [itemId]);
 }
 
+async function saveItem(event) {
+  event.preventDefault();
+  const nameInput = this.element.querySelector('[name="name"]');
+  if (!nameInput) throw new Error("Nie znaleziono pola nazwy przedmiotu.");
+  if (!nameInput.value.trim()) {
+    nameInput.reportValidity();
+    throw new Error("Nazwa przedmiotu nie może być pusta.");
+  }
+
+  const updates = { name: nameInput.value };
+  const fields = [
+    ["system.description", "Opis"],
+    ["system.quantity", "Ilość"],
+    ["system.weight", "Ciężar"],
+    ["system.price", "Cena / wartość"],
+    ["system.attackSkill", "Umiejętność ataku"],
+    ["system.attackBonus", "Premia do ataku"],
+    ["system.damageMode", "Rodzaj broni"],
+    ["system.damageDie", "Kość obrażeń broni"],
+    ["system.projectileDie", "Kość pocisku"],
+    ["system.damageBonus", "Premia do obrażeń"],
+    ["system.range", "Zasięg"],
+  ];
+  for (const [field, label] of fields) {
+    const input = this.element.querySelector(`[name="${field}"]`);
+    if (!input) continue;
+    updates[field] = input.type === "number" ? slowianieNumber(input.value, label) : input.value;
+  }
+
+  await this.item.update(updates);
+  ui.notifications.info(`Zapisano przedmiot „${nameInput.value}”.`);
+}
+
+async function rollWeaponAttack(event, target) {
+  event.preventDefault();
+  const weapon = this.actor.items.get(target.dataset.itemId);
+  if (!weapon || weapon.type !== "equipment") {
+    throw new Error("Nie znaleziono wybranej broni.");
+  }
+
+  const skillName = weapon.system.attackSkill?.trim();
+  if (!skillName) {
+    throw new Error("Uzupełnij umiejętność ataku w statystykach broni.");
+  }
+  const skill = this.actor.items.find((item) =>
+    item.type === "skill" && item.name.trim().toLocaleLowerCase() === skillName.toLocaleLowerCase(),
+  );
+  if (!skill) {
+    throw new Error(`Postać nie ma umiejętności „${skillName}”.`);
+  }
+
+  const targets = Array.from(game.user.targets ?? []);
+  if (targets.length > 1) {
+    throw new Error("Wybierz najwyżej jeden cel, aby automatycznie rozstrzygnąć obronę.");
+  }
+  const targetActor = targets[0]?.actor ?? null;
+  if (targets.length && !targetActor) {
+    throw new Error("Wybrany cel nie ma przypisanego aktora.");
+  }
+
+  const damageMode = weapon.system.damageMode;
+  const damageDie = weapon.system.damageDie;
+  const projectileDie = weapon.system.projectileDie;
+  if (!Object.hasOwn(SLOWIANIE_DAMAGE_MODES, damageMode)) {
+    throw new Error("Wybierz prawidłowy rodzaj obrażeń broni.");
+  }
+  if (!SLOWIANIE_DAMAGE_DICE.includes(damageDie)) {
+    throw new Error("Wybierz prawidłową kość obrażeń broni.");
+  }
+  if (damageMode === "ranged" && !SLOWIANIE_DAMAGE_DICE.includes(projectileDie)) {
+    throw new Error("Wybierz prawidłową kość obrażeń pocisku.");
+  }
+
+  const dexterity = slowianieNumber(
+    this.actor.system.attributes?.zrecznosc ?? 0,
+    "Zręczność",
+  );
+  const skillValue = slowianieNumber(skill.system.value ?? 0, skillName);
+  const attackBonus = slowianieNumber(weapon.system.attackBonus ?? 0, "Premia do ataku");
+  const damageBonus = slowianieNumber(weapon.system.damageBonus ?? 0, "Premia do obrażeń");
+  const attackRoll = await new Roll(
+    "2d6 + @dexterity + @skill + @bonus",
+    { dexterity, skill: skillValue, bonus: attackBonus },
+  ).evaluate();
+
+  let defenseRoll;
+  let defenseMode;
+  let defenseSkill;
+  if (targetActor) {
+    const defenderSkills = targetActor.items.filter((item) => item.type === "skill");
+    const matchingSkill = defenderSkills.find((item) =>
+      item.name.trim().toLocaleLowerCase() === skillName.toLocaleLowerCase(),
+    );
+    const skillOptions = defenderSkills.map((item) =>
+      `<option value="${slowianieEscapeHtml(item.id)}"${item.id === matchingSkill?.id ? " selected" : ""}>${slowianieEscapeHtml(item.name)}</option>`,
+    ).join("");
+    const choice = await foundry.applications.api.DialogV2.input({
+      window: { title: `Obrona: ${targetActor.name}` },
+      content: `
+        <div class="form-group">
+          <label for="slowianie-defense-mode">Sposób obrony</label>
+          <select id="slowianie-defense-mode" name="defenseMode">
+            <option value="dodge">Unik — 2k6 + Zręczność</option>
+            <option value="parry">Parowanie — 2k6 + Zręczność + umiejętność</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="slowianie-defense-skill">Umiejętność do parowania</label>
+          <select id="slowianie-defense-skill" name="defenseSkillId">
+            ${skillOptions || '<option value="">Brak umiejętności</option>'}
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="slowianie-defense-bonus">Premia z innych źródeł</label>
+          <input id="slowianie-defense-bonus" name="defenseBonus" type="number" step="1" value="0">
+        </div>`,
+      ok: { label: "Rzuć obronę" },
+      rejectClose: false,
+    });
+
+    if (choice) {
+      defenseMode = choice.defenseMode;
+      if (!["dodge", "parry"].includes(defenseMode)) {
+        throw new Error("Wybierz prawidłowy sposób obrony.");
+      }
+      defenseSkill = targetActor.items.get(choice.defenseSkillId);
+      if (defenseMode === "parry" && (!defenseSkill || defenseSkill.type !== "skill")) {
+        throw new Error("Wybierz umiejętność używaną do parowania.");
+      }
+
+      const defenseDexterity = slowianieNumber(
+        targetActor.system.attributes?.zrecznosc ?? 0,
+        "Zręczność obrońcy",
+      );
+      const defenseBonus = slowianieNumber(choice.defenseBonus || 0, "Premia obrony");
+      const defenseFormula = defenseMode === "parry"
+        ? "2d6 + @dexterity + @skill + @bonus"
+        : "2d6 + @dexterity + @bonus";
+      const defenseSkillValue = defenseMode === "parry"
+        ? slowianieNumber(defenseSkill.system.value ?? 0, defenseSkill.name)
+        : 0;
+      defenseRoll = await new Roll(defenseFormula, {
+        dexterity: defenseDexterity,
+        skill: defenseSkillValue,
+        bonus: defenseBonus,
+      }).evaluate();
+    }
+  }
+
+  const weaponName = slowianieEscapeHtml(weapon.name);
+  const skillLabel = slowianieEscapeHtml(skillName);
+  const attackContent = await attackRoll.render();
+  let content = `
+    <section class="slowianie-roll-card">
+      <h3>Atak: ${weaponName}</h3>
+      <p>Umiejętność: ${skillLabel} · Zręczność: ${dexterity} · Premia: ${attackBonus} · Wynik: ${attackRoll.total}</p>
+      ${attackContent}`;
+
+  if (defenseRoll) {
+    const defenseContent = await defenseRoll.render();
+    const hit = attackRoll.total >= defenseRoll.total;
+    const targetName = slowianieEscapeHtml(targetActor.name);
+    const defenseLabel = defenseMode === "parry"
+      ? `Parowanie (${slowianieEscapeHtml(defenseSkill.name)})`
+      : "Unik";
+    content += `
+      <h4>Obrona: ${targetName} — ${defenseLabel} (${defenseRoll.total})</h4>
+      ${defenseContent}
+      <strong class="slowianie-roll-result ${hit ? "is-success" : "is-failure"}">${hit ? "Trafienie" : "Atak odparty"}</strong>`;
+
+    if (hit) {
+      const damageParts = [damageDie];
+      const damageData = { bonus: damageBonus };
+      if (damageMode === "ranged") {
+        damageParts.push(projectileDie);
+      } else {
+        damageData.strength = slowianieNumber(
+          this.actor.system.attributes?.krzepa ?? 0,
+          "Krzepa",
+        );
+        damageParts.push("@strength");
+      }
+      if (damageBonus) damageParts.push("@bonus");
+
+      const damageRoll = await new Roll(damageParts.join(" + "), damageData).evaluate();
+      const damageContent = await damageRoll.render();
+      const damageLabel = damageMode === "ranged"
+        ? `${damageDie} + ${projectileDie}${damageBonus ? " + premia" : ""}`
+        : `${damageDie} + Krzepa${damageBonus ? " + premia" : ""}`;
+      content += `
+        <h4>Obrażenia (${slowianieEscapeHtml(damageLabel)}): ${damageRoll.total}</h4>
+        ${damageContent}
+        <p>Uwzględnij stopień ochrony pancerza celu.</p>`;
+    }
+  } else {
+    content += `<p>Brak rozstrzygnięcia obrony — porównaj wynik z obroną celu ręcznie. Remis sprzyja atakującemu.</p>`;
+  }
+  content += "</section>";
+
+  await ChatMessage.implementation.create({
+    speaker: ChatMessage.getSpeaker({ actor: this.actor }),
+    content,
+  });
+}
+
 async function rollSkill(event, target) {
   event.preventDefault();
   const skill = this.actor.items.get(target.dataset.itemId);
@@ -268,7 +499,15 @@ class SlowianieItemSheet extends SlowianieItemSheetBase {
     position: { width: 520, height: 560 },
     form: {
       closeOnSubmit: false,
-      submitOnChange: true,
+    },
+    actions: {
+      saveItem: async function (event) {
+        try {
+          await saveItem.call(this, event);
+        } catch (error) {
+          slowianieReportError("Nie udało się zapisać przedmiotu.", error);
+        }
+      },
     },
   };
 
@@ -284,6 +523,9 @@ class SlowianieItemSheet extends SlowianieItemSheetBase {
     context.system = this.item.system;
     context.isTalent = this.item.type === "talent";
     context.isEquipment = this.item.type === "equipment";
+    context.editable = this.isEditable;
+    context.damageModes = SLOWIANIE_DAMAGE_MODES;
+    context.damageDice = Object.fromEntries(SLOWIANIE_DAMAGE_DICE.map((die) => [die, die]));
     return context;
   }
 }
@@ -340,6 +582,13 @@ class SlowianieCharacterSheet extends SlowianieCharacterSheetBase {
           slowianieReportError("Nie udało się usunąć wyposażenia.", error);
         }
       },
+      rollWeaponAttack: async function (event, target) {
+        try {
+          await rollWeaponAttack.call(this, event, target);
+        } catch (error) {
+          slowianieReportError("Nie udało się rozstrzygnąć ataku bronią.", error);
+        }
+      },
       rollSkill: async function (event, target) {
         try {
           await rollSkill.call(this, event, target);
@@ -392,7 +641,16 @@ class SlowianieCharacterSheet extends SlowianieCharacterSheetBase {
         quantity: item.system.quantity ?? 1,
         weight: item.system.weight ?? 0,
         price: item.system.price ?? "",
+        attackSkill: item.system.attackSkill ?? "",
+        attackBonus: item.system.attackBonus ?? 0,
+        damageMode: item.system.damageMode ?? "melee",
+        damageDie: item.system.damageDie ?? "1d6",
+        projectileDie: item.system.projectileDie ?? "1d6",
+        damageBonus: item.system.damageBonus ?? 0,
+        range: item.system.range ?? 0,
       }));
+    context.damageModes = SLOWIANIE_DAMAGE_MODES;
+    context.damageDice = Object.fromEntries(SLOWIANIE_DAMAGE_DICE.map((die) => [die, die]));
     context.legacyTalents = this.actor.system.talents;
     context.isGM = game.user.isGM;
     context.editable = this.isEditable;
