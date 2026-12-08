@@ -1,4 +1,6 @@
 <form class="{{cssClass}} slowianie-sheet" autocomplete="off">
+  <div class="sheet-title" aria-hidden="true">Karta postaci</div>
+
   <header class="sheet-header">
     <img class="profile-image" src="{{actor.img}}" data-action="editImage" data-edit="img" title="{{actor.name}}" alt="Portret postaci">
     <div class="identity-fields">
@@ -28,101 +30,106 @@
   </header>
 
   <div class="sheet-columns">
-    <section class="sheet-panel attributes-panel">
-      <h2>Atrybuty</h2>
-      <p class="panel-hint">Wartości wykorzystywane przy testach postaci.</p>
-      <div class="attribute-list">
-        {{#each attributes as |attribute|}}
-          <label class="attribute-field">
-            <span>{{attribute.label}}</span>
-            <input name="system.attributes.{{attribute.key}}" type="number" step="1" value="{{attribute.value}}" data-dtype="Number">
-          </label>
-        {{/each}}
-      </div>
-    </section>
-
-    <section class="sheet-panel skills-panel">
-      <div class="panel-heading">
-        <div>
-          <h2>Umiejętności</h2>
-          <p class="panel-hint">Dodaj umiejętności i powiąż każdą z atrybutem.</p>
+    <div class="sheet-column sheet-column-left">
+      <section class="sheet-panel attributes-panel">
+        <h2>Atrybuty</h2>
+        <p class="panel-hint">Wartości wykorzystywane przy testach postaci.</p>
+        <div class="attribute-list">
+          {{#each attributes as |attribute|}}
+            <label class="attribute-field">
+              <span>{{attribute.label}}</span>
+              <input name="system.attributes.{{attribute.key}}" type="number" step="1" value="{{attribute.value}}" data-dtype="Number">
+            </label>
+          {{/each}}
         </div>
-        {{#if editable}}
-          <button type="button" class="sheet-button" data-action="addSkill">Dodaj</button>
-        {{/if}}
-      </div>
+      </section>
 
-      <div class="roll-modifiers">
+      <section class="sheet-panel traits-panel">
+        <h2>Przekleństwo</h2>
         <label class="sheet-field">
-          <span>Premia gracza</span>
-          <input type="number" step="1" value="0" data-roll-bonus>
+          <span>Opis przekleństwa</span>
+          <textarea name="system.curse" rows="4" placeholder="Opisz przekleństwo postaci">{{system.curse}}</textarea>
         </label>
-        <label class="sheet-field">
-          <span>Kara MG (bazowo 6)</span>
-          <input type="number" step="1" value="6" data-roll-penalty>
-        </label>
-      </div>
+      </section>
+    </div>
 
-      <div class="skill-list">
-        {{#each skills as |skill|}}
-          <div class="skill-row" data-skill-row>
-            <input class="skill-name" name="items.{{skill.id}}.name" type="text" value="{{skill.name}}" aria-label="Nazwa umiejętności">
-            <select class="skill-attribute" name="items.{{skill.id}}.system.attribute" data-dtype="String" aria-label="Atrybut umiejętności">
-              {{selectOptions ../attributeOptions selected=skill.attribute}}
-            </select>
-            <input class="skill-value" name="items.{{skill.id}}.system.value" type="number" step="1" value="{{skill.value}}" data-dtype="Number" aria-label="Wartość umiejętności">
-            <button type="button" class="sheet-button roll-button" data-action="rollSkill" data-item-id="{{skill.id}}">Rzuć</button>
-            {{#if ../editable}}
-              <button type="button" class="icon-button" data-action="deleteSkill" data-item-id="{{skill.id}}" aria-label="Usuń umiejętność">×</button>
-            {{/if}}
+    <div class="sheet-column sheet-column-right">
+      <section class="sheet-panel skills-panel">
+        <div class="panel-heading">
+          <div>
+            <h2>Umiejętności</h2>
+            <p class="panel-hint">Dodaj umiejętności i powiąż każdą z atrybutem.</p>
           </div>
-        {{else}}
-          <p class="empty-skills">Nie dodano jeszcze umiejętności.</p>
-        {{/each}}
-      </div>
-    </section>
-  </div>
-
-  <section class="sheet-panel traits-panel">
-    <h2>Cechy postaci</h2>
-    <div class="traits-grid">
-      <label class="sheet-field">
-        <span>Przekleństwo</span>
-        <textarea name="system.curse" rows="3" placeholder="Opisz przekleństwo postaci">{{system.curse}}</textarea>
-      </label>
-    </div>
-    <div class="panel-heading talent-heading">
-      <h3>Talenty</h3>
-      {{#if editable}}
-        <button type="button" class="sheet-button" data-action="addTalent">Dodaj talent</button>
-      {{/if}}
-    </div>
-    <div class="talent-list">
-      {{#each talents as |talent|}}
-        <article class="talent-row">
-          <label class="sheet-field">
-            <span>Nazwa talentu</span>
-            <input name="items.{{talent.id}}.name" type="text" value="{{talent.name}}" aria-label="Nazwa talentu">
-          </label>
-          <label class="sheet-field">
-            <span>Opis</span>
-            <textarea name="items.{{talent.id}}.system.description" rows="3" placeholder="Opisz działanie talentu">{{talent.description}}</textarea>
-          </label>
-          {{#if ../editable}}
-            <button type="button" class="icon-button" data-action="deleteTalent" data-item-id="{{talent.id}}" aria-label="Usuń talent">×</button>
+          {{#if editable}}
+            <button type="button" class="sheet-button" data-action="addSkill">Dodaj</button>
           {{/if}}
-        </article>
-      {{else}}
-        <p class="empty-talents">Nie dodano jeszcze talentów.</p>
-      {{/each}}
+        </div>
+
+        <div class="roll-modifiers">
+          <label class="sheet-field">
+            <span>Premia gracza</span>
+            <input type="number" step="1" value="0" data-roll-bonus>
+          </label>
+          <label class="sheet-field">
+            <span>Kara MG (bazowo 6)</span>
+            <input type="number" step="1" value="6" data-roll-penalty>
+          </label>
+        </div>
+
+        <div class="skill-list">
+          {{#each skills as |skill|}}
+            <div class="skill-row" data-skill-row>
+              <input class="skill-name" name="items.{{skill.id}}.name" type="text" value="{{skill.name}}" aria-label="Nazwa umiejętności">
+              <select class="skill-attribute" name="items.{{skill.id}}.system.attribute" data-dtype="String" aria-label="Atrybut umiejętności">
+                {{selectOptions ../attributeOptions selected=skill.attribute}}
+              </select>
+              <input class="skill-value" name="items.{{skill.id}}.system.value" type="number" step="1" value="{{skill.value}}" data-dtype="Number" aria-label="Wartość umiejętności">
+              <button type="button" class="sheet-button roll-button" data-action="rollSkill" data-item-id="{{skill.id}}">Rzuć</button>
+              {{#if ../editable}}
+                <button type="button" class="icon-button" data-action="deleteSkill" data-item-id="{{skill.id}}" aria-label="Usuń umiejętność">×</button>
+              {{/if}}
+            </div>
+          {{else}}
+            <p class="empty-skills">Nie dodano jeszcze umiejętności.</p>
+          {{/each}}
+        </div>
+      </section>
+
+      <section class="sheet-panel talents-panel">
+        <div class="panel-heading talent-heading">
+          <h2>Talenty</h2>
+          {{#if editable}}
+            <button type="button" class="sheet-button" data-action="addTalent">Dodaj talent</button>
+          {{/if}}
+        </div>
+        <div class="talent-list">
+          {{#each talents as |talent|}}
+            <article class="talent-row">
+              <label class="sheet-field">
+                <span>Nazwa talentu</span>
+                <input name="items.{{talent.id}}.name" type="text" value="{{talent.name}}" aria-label="Nazwa talentu">
+              </label>
+              <label class="sheet-field">
+                <span>Opis</span>
+                <textarea name="items.{{talent.id}}.system.description" rows="3" placeholder="Opisz działanie talentu">{{talent.description}}</textarea>
+              </label>
+              {{#if ../editable}}
+                <button type="button" class="icon-button" data-action="deleteTalent" data-item-id="{{talent.id}}" aria-label="Usuń talent">×</button>
+              {{/if}}
+            </article>
+          {{else}}
+            <p class="empty-talents">Nie dodano jeszcze talentów.</p>
+          {{/each}}
+        </div>
+        {{#if legacyTalents}}
+          <label class="sheet-field legacy-talents">
+            <span>Poprzednia lista talentów (przepisz do nowych pól, a potem usuń)</span>
+            <textarea name="system.talents" rows="3">{{legacyTalents}}</textarea>
+          </label>
+        {{/if}}
+      </section>
     </div>
-    {{#if legacyTalents}}
-      <label class="sheet-field legacy-talents">
-        <span>Poprzednia lista talentów (przepisz do nowych pól, a potem usuń)</span>
-        <textarea name="system.talents" rows="3">{{legacyTalents}}</textarea>
-      </label>
-    {{/if}}
-  </section>
+  </div>
 
   <section class="sheet-panel notes-panel">
     <h2>Notatki</h2>
