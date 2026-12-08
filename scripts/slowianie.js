@@ -619,6 +619,14 @@ class SlowianieCharacterSheet extends SlowianieCharacterSheetBase {
     },
   };
 
+  _processFormData(event, form, formData) {
+    const submitData = super._processFormData(event, form, formData);
+    if (submitData && typeof submitData === "object") {
+      delete submitData.items;
+    }
+    return submitData;
+  }
+
   async _onChangeForm(formConfig, event) {
     const target = event.target;
     if (!(target instanceof HTMLInputElement || target instanceof HTMLSelectElement || target instanceof HTMLTextAreaElement)) {
