@@ -5,14 +5,14 @@ Nieoficjalny pakiet systemowy Foundry VTT z kartą postaci i obsługą testu zwy
 ## Funkcje
 
 - karta postaci z polami pochodzenia, miejsca urodzenia, bóstwa opiekuńczego i profesji,
+- dwukolumnowy, czarno-biały układ karty inspirowany drukowanymi formularzami,
 - pole na przekleństwo oraz listę talentów z osobną nazwą i opisem,
 - pięć atrybutów: Krzepa, Zręczność, Duch, Umysł i Zmysły,
 - dodawanie własnych umiejętności oraz przypisywanie ich do atrybutów,
 - rzut gracza `2k6 + atrybut + umiejętność + premia`,
 - rzut MG `2k6 + kara` (wartość początkowa kary: 6),
 - porównanie wyników; remis rozstrzygany na korzyść gracza,
-- wynik obu rzutów i rozstrzygnięcie publikowane na czacie Foundry,
-- możliwość zmiany rozmiaru okna karty; układ dostosowuje się do jego szerokości.
+- wynik obu rzutów i rozstrzygnięcie publikowane na czacie Foundry.
 
 ## Instalacja
 
@@ -24,6 +24,8 @@ Nieoficjalny pakiet systemowy Foundry VTT z kartą postaci i obsługą testu zwy
 
 Pakiet deklaruje i weryfikuje zgodność z Foundry VTT 14. Karta korzysta z ApplicationV2 (`ActorSheetV2`), systemowych Data Models i `DocumentSheetConfig`. Nie zawiera zależności npm.
 
+Okno karty można zmieniać za pomocą uchwytu rozmiaru; układ pól dostosowuje się do szerokości karty. Zawartość karty przewija się w pionie lub poziomie, gdy nie mieści się w oknie.
+
 ## Test
 
 Na karcie wybierz umiejętność i kliknij **Rzuć**. Premię gracza i karę MG można zmienić przed testem. Atrybut i wartość umiejętności są edytowane bezpośrednio na karcie. Dodawaj talenty przyciskiem **Dodaj talent** i wpisuj dla każdego nazwę oraz opis. Przekleństwo i talenty nie modyfikują rzutów automatycznie.
@@ -32,9 +34,7 @@ Jeśli postać ma talenty zapisane wcześniej jako wielowierszowa lista, pozosta
 
 Treść, której nie ma w pakiecie, należy wprowadzać samodzielnie. Projekt nie importuje ani nie przetwarza podręcznika PDF.
 
-Zawartość karty przewija się w pionie i poziomie, gdy nie mieści się w oknie.
-
 ## Instalacja przez manifest
 
 W instalatorze systemów Foundry wklej adres manifestu:
-https://raw.githubusercontent.com/zygmuntdanczuk-jpg/slowianie-rpg/main/system.json
+`https://raw.githubusercontent.com/zygmuntdanczuk-jpg/slowianie-rpg/main/system.json`
