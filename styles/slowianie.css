@@ -366,3 +366,16 @@
     grid-row: 1;
   }
 }
+
+.slowianie-rpg.sheet.actor .window-content {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.slowianie-rpg.sheet.actor .window-content > .slowianie-sheet {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+}
