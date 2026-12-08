@@ -102,6 +102,7 @@
             <button type="button" class="sheet-button" data-action="addTalent">Dodaj talent</button>
           {{/if}}
         </div>
+        <p class="panel-hint">Możesz przeciągnąć talent z kompendium na kartę.</p>
         <div class="talent-list">
           {{#each talents as |talent|}}
             <article class="talent-row">
@@ -127,6 +128,47 @@
             <textarea name="system.talents" rows="3">{{legacyTalents}}</textarea>
           </label>
         {{/if}}
+      </section>
+
+      <section class="sheet-panel equipment-panel">
+        <div class="panel-heading equipment-heading">
+          <h2>Wyposażenie</h2>
+          {{#if editable}}
+            <button type="button" class="sheet-button" data-action="addEquipment">Dodaj przedmiot</button>
+          {{/if}}
+        </div>
+        <p class="panel-hint">Możesz przeciągnąć wyposażenie z kompendium na kartę.</p>
+        <div class="equipment-list">
+          {{#each equipment as |item|}}
+            <article class="equipment-row">
+              <label class="sheet-field equipment-name">
+                <span>Przedmiot</span>
+                <input name="items.{{item.id}}.name" type="text" value="{{item.name}}">
+              </label>
+              <label class="sheet-field equipment-quantity">
+                <span>Ilość</span>
+                <input name="items.{{item.id}}.system.quantity" type="number" min="0" step="1" value="{{item.quantity}}" data-dtype="Number">
+              </label>
+              <label class="sheet-field equipment-weight">
+                <span>Ciężar</span>
+                <input name="items.{{item.id}}.system.weight" type="number" min="0" step="0.1" value="{{item.weight}}" data-dtype="Number">
+              </label>
+              <label class="sheet-field equipment-price">
+                <span>Cena / wartość</span>
+                <input name="items.{{item.id}}.system.price" type="text" value="{{item.price}}">
+              </label>
+              {{#if ../editable}}
+                <button type="button" class="icon-button" data-action="deleteEquipment" data-item-id="{{item.id}}" aria-label="Usuń wyposażenie">×</button>
+              {{/if}}
+              <label class="sheet-field equipment-description">
+                <span>Opis</span>
+                <textarea name="items.{{item.id}}.system.description" rows="2">{{item.description}}</textarea>
+              </label>
+            </article>
+          {{else}}
+            <p class="empty-equipment">Brak wyposażenia.</p>
+          {{/each}}
+        </div>
       </section>
     </div>
   </div>
