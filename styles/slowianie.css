@@ -95,6 +95,13 @@
   background: rgba(235, 228, 210, 0.58);
 }
 
+.traits-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 9px;
+}
+
 .panel-heading {
   display: flex;
   align-items: center;
@@ -188,6 +195,18 @@
   resize: vertical;
 }
 
+.traits-panel textarea {
+  width: 100%;
+  min-width: 0;
+  min-height: 72px;
+  padding: 7px;
+  border: 1px solid #a69b84;
+  border-radius: 3px;
+  color: #24231f;
+  background: #fffdf6;
+  resize: vertical;
+}
+
 .slowianie-roll-card {
   display: grid;
   gap: 8px;
@@ -228,6 +247,10 @@
   }
 
   .sheet-columns {
+    grid-template-columns: 1fr;
+  }
+
+  .traits-grid {
     grid-template-columns: 1fr;
   }
 
