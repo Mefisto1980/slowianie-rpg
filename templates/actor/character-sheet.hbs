@@ -1,0 +1,90 @@
+<form class="{{cssClass}} slowianie-sheet" autocomplete="off">
+  <header class="sheet-header">
+    <img class="profile-image" src="{{actor.img}}" data-action="editImage" data-edit="img" title="{{actor.name}}" alt="Portret postaci">
+    <div class="identity-fields">
+      <label class="sheet-field character-name">
+        <span>Imię postaci</span>
+        <input name="name" type="text" value="{{actor.name}}" placeholder="Imię postaci">
+      </label>
+      <div class="profile-grid">
+        <label class="sheet-field">
+          <span>Pochodzenie</span>
+          <input name="system.profile.ancestry" type="text" value="{{system.profile.ancestry}}">
+        </label>
+        <label class="sheet-field">
+          <span>Miejsce urodzenia</span>
+          <input name="system.profile.birthplace" type="text" value="{{system.profile.birthplace}}">
+        </label>
+        <label class="sheet-field">
+          <span>Bóstwo opiekuńcze</span>
+          <input name="system.profile.deity" type="text" value="{{system.profile.deity}}">
+        </label>
+        <label class="sheet-field">
+          <span>Profesja</span>
+          <input name="system.profile.profession" type="text" value="{{system.profile.profession}}">
+        </label>
+      </div>
+    </div>
+  </header>
+
+  <div class="sheet-columns">
+    <section class="sheet-panel attributes-panel">
+      <h2>Atrybuty</h2>
+      <p class="panel-hint">Wartości wykorzystywane przy testach postaci.</p>
+      <div class="attribute-list">
+        {{#each attributes as |attribute|}}
+          <label class="attribute-field">
+            <span>{{attribute.label}}</span>
+            <input name="system.attributes.{{attribute.key}}" type="number" step="1" value="{{attribute.value}}" data-dtype="Number">
+          </label>
+        {{/each}}
+      </div>
+    </section>
+
+    <section class="sheet-panel skills-panel">
+      <div class="panel-heading">
+        <div>
+          <h2>Umiejętności</h2>
+          <p class="panel-hint">Dodaj umiejętności i powiąż każdą z atrybutem.</p>
+        </div>
+        {{#if editable}}
+          <button type="button" class="sheet-button" data-action="addSkill">Dodaj</button>
+        {{/if}}
+      </div>
+
+      <div class="roll-modifiers">
+        <label class="sheet-field">
+          <span>Premia gracza</span>
+          <input type="number" step="1" value="0" data-roll-bonus>
+        </label>
+        <label class="sheet-field">
+          <span>Kara MG (bazowo 6)</span>
+          <input type="number" step="1" value="6" data-roll-penalty>
+        </label>
+      </div>
+
+      <div class="skill-list">
+        {{#each skills as |skill|}}
+          <div class="skill-row" data-skill-row>
+            <input class="skill-name" name="items.{{skill.id}}.name" type="text" value="{{skill.name}}" aria-label="Nazwa umiejętności">
+            <select name="items.{{skill.id}}.system.attribute" data-dtype="String" aria-label="Atrybut umiejętności">
+              {{selectOptions ../attributeOptions selected=skill.attribute}}
+            </select>
+            <input class="skill-value" name="items.{{skill.id}}.system.value" type="number" step="1" value="{{skill.value}}" data-dtype="Number" aria-label="Wartość umiejętności">
+            <button type="button" class="sheet-button roll-button" data-action="rollSkill" data-item-id="{{skill.id}}">Rzuć</button>
+            {{#if ../editable}}
+              <button type="button" class="icon-button" data-action="deleteSkill" data-item-id="{{skill.id}}" aria-label="Usuń umiejętność">×</button>
+            {{/if}}
+          </div>
+        {{else}}
+          <p class="empty-skills">Nie dodano jeszcze umiejętności.</p>
+        {{/each}}
+      </div>
+    </section>
+  </div>
+
+  <section class="sheet-panel notes-panel">
+    <h2>Notatki</h2>
+    <textarea name="system.notes" rows="5" placeholder="Własne notatki o postaci">{{system.notes}}</textarea>
+  </section>
+</form>
