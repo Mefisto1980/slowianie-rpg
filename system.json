@@ -12,7 +12,8 @@
       "character": {}
     },
     "Item": {
-      "skill": {}
+      "skill": {},
+      "talent": {}
     }
   },
   "authors": [
