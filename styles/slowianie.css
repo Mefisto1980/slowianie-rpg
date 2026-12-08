@@ -237,6 +237,40 @@
   grid-column: 1 / -1;
 }
 
+.weapon-details {
+  grid-column: 1 / -1;
+  padding: 7px;
+  border: 1px solid #b8b4a9;
+}
+
+.weapon-details summary {
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.weapon-fields {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.weapon-fields select,
+.item-equipment-fields select {
+  width: 100%;
+  min-width: 0;
+  height: 30px;
+  padding: 3px 6px;
+  border: 1px solid #77736a;
+  border-radius: 0;
+  color: #24231f;
+  background: #fff;
+}
+
+.weapon-attack-button {
+  align-self: end;
+}
+
 .equipment-description textarea,
 .slowianie-item-sheet textarea {
   width: 100%;
@@ -546,6 +580,10 @@
   .equipment-description {
     grid-column: 1 / -1;
     grid-row: 4;
+  }
+
+  .weapon-fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .item-equipment-fields {
