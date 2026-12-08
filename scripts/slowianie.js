@@ -620,14 +620,21 @@ class SlowianieCharacterSheet extends SlowianieCharacterSheetBase {
   };
 
   async _onChangeForm(formConfig, event) {
-    await super._onChangeForm(formConfig, event);
-
     const target = event.target;
-    if (!(target instanceof HTMLInputElement || target instanceof HTMLSelectElement || target instanceof HTMLTextAreaElement)) return;
-    if (!target.name?.startsWith("items.")) return;
+    if (!(target instanceof HTMLInputElement || target instanceof HTMLSelectElement || target instanceof HTMLTextAreaElement)) {
+      await super._onChangeForm(formConfig, event);
+      return;
+    }
+    if (!target.name?.startsWith("items.")) {
+      await super._onChangeForm(formConfig, event);
+      return;
+    }
 
     const match = /^items\.([^.]+)\.(.+)$/.exec(target.name);
-    if (!match) return;
+    if (!match) {
+      await super._onChangeForm(formConfig, event);
+      return;
+    }
     const [, itemId, field] = match;
     const item = this.actor.items.get(itemId);
     if (!item) return;
