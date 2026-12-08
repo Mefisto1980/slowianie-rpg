@@ -1,2 +1,29 @@
-# slowianie-rpg
-Słowianie RPG Foundry VTT 14 system
+# Słowianie RPG — system Foundry VTT
+
+Nieoficjalny pakiet systemowy Foundry VTT z kartą postaci i obsługą testu zwyczajnego. System nie zawiera tekstów, tabel ani ilustracji z podręcznika.
+
+## Funkcje
+
+- karta postaci z polami pochodzenia, miejsca urodzenia, bóstwa opiekuńczego i profesji,
+- pięć atrybutów: Krzepa, Zręczność, Duch, Umysł i Zmysły,
+- dodawanie własnych umiejętności oraz przypisywanie ich do atrybutów,
+- rzut gracza `2k6 + atrybut + umiejętność + premia`,
+- rzut MG `2k6 + kara` (wartość początkowa kary: 6),
+- porównanie wyników; remis rozstrzygany na korzyść gracza,
+- wynik obu rzutów i rozstrzygnięcie publikowane na czacie Foundry.
+
+## Instalacja
+
+1. Utwórz folder `Data/systems/slowianie-rpg` w katalogu danych Foundry VTT.
+2. Skopiuj do niego `system.json` oraz foldery `lang`, `scripts`, `styles` i `templates`.
+3. Nie kopiuj podręcznika PDF do pakietu systemu — nie jest wymagany do działania.
+4. Uruchom ponownie Foundry (lub odśwież listę systemów) i utwórz świat, wybierając **Słowianie RPG — karta postaci i testy**.
+5. W świecie utwórz aktora typu **Postać**. Umiejętności dodasz przyciskiem **Dodaj** na karcie.
+
+Pakiet deklaruje i weryfikuje zgodność z Foundry VTT 14. Karta korzysta z ApplicationV2 (`ActorSheetV2`), systemowych Data Models i `DocumentSheetConfig`. Nie zawiera zależności npm.
+
+## Test
+
+Na karcie wybierz umiejętność i kliknij **Rzuć**. Premię gracza i karę MG można zmienić przed testem. Atrybut i wartość umiejętności są edytowane bezpośrednio na karcie.
+
+Treść, której nie ma w pakiecie, należy wprowadzać samodzielnie. Projekt nie importuje ani nie przetwarza podręcznika PDF.
