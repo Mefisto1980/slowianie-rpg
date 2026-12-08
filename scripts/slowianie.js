@@ -54,6 +54,22 @@ class SlowianieTalentData extends foundry.abstract.TypeDataModel {
   }
 }
 
+class SlowianieEquipmentData extends foundry.abstract.TypeDataModel {
+  static defineSchema() {
+    return {
+      description: new StringField({ required: true, blank: true }),
+      quantity: new NumberField({ required: true, integer: true, min: 0, initial: 1 }),
+      weight: new NumberField({ required: true, min: 0, initial: 0 }),
+      price: new StringField({ required: true, blank: true }),
+    };
+  }
+}
+
+const SLOWIANIE_COMPENDIA = [
+  { name: "slowianie-rpg-talents", label: "Słowianie RPG — Talenty" },
+  { name: "slowianie-rpg-equipment", label: "Słowianie RPG — Wyposażenie" },
+];
+
 function slowianieEscapeHtml(value) {
   return String(value)
     .replaceAll("&", "&amp;")
@@ -74,6 +90,36 @@ function slowianieNumber(value, label) {
 function slowianieReportError(message, error) {
   console.error(`[slowianie-rpg] ${message}`, error);
   ui.notifications.error(`${message} ${error.message}`);
+}
+
+async function ensureCompendia() {
+  const createdPacks = [];
+  for (const definition of SLOWIANIE_COMPENDIA) {
+    let pack = game.packs.get(`world.${definition.name}`);
+    if (!pack) {
+      pack = await foundry.documents.collections.CompendiumCollection.createCompendium({
+        name: definition.name,
+        label: definition.label,
+        type: "Item",
+        package: "world",
+        system: game.system.id,
+        ownership: { PLAYER: "OBSERVER" },
+      });
+      await pack.configure({
+        locked: false,
+        ownership: { PLAYER: "OBSERVER" },
+      });
+      createdPacks.push(definition.label);
+    }
+
+    if (pack.documentName !== "Item") {
+      throw new Error(`Kompendium ${definition.label} musi zawierać przedmioty.`);
+    }
+  }
+
+  if (createdPacks.length) {
+    ui.notifications.info(`Utworzono kompendia: ${createdPacks.join(", ")}.`);
+  }
 }
 
 async function addSkill(event, target) {
@@ -110,6 +156,27 @@ async function deleteTalent(event, target) {
   event.preventDefault();
   const itemId = target.dataset.itemId;
   if (!itemId || !window.confirm("Usunąć ten talent z karty postaci?")) return;
+  await this.actor.deleteEmbeddedDocuments("Item", [itemId]);
+}
+
+async function addEquipment(event, target) {
+  event.preventDefault();
+  await this.actor.createEmbeddedDocuments("Item", [{
+    name: "Nowe wyposażenie",
+    type: "equipment",
+    system: {
+      description: "",
+      quantity: 1,
+      weight: 0,
+      price: "",
+    },
+  }]);
+}
+
+async function deleteEquipment(event, target) {
+  event.preventDefault();
+  const itemId = target.dataset.itemId;
+  if (!itemId || !window.confirm("Usunąć ten przedmiot z wyposażenia postaci?")) return;
   await this.actor.deleteEmbeddedDocuments("Item", [itemId]);
 }
 
@@ -191,10 +258,41 @@ const SlowianieCharacterSheetBase = foundry.applications.api.HandlebarsApplicati
   foundry.applications.sheets.ActorSheetV2,
 );
 
+const SlowianieItemSheetBase = foundry.applications.api.HandlebarsApplicationMixin(
+  foundry.applications.sheets.ItemSheetV2,
+);
+
+class SlowianieItemSheet extends SlowianieItemSheetBase {
+  static DEFAULT_OPTIONS = {
+    classes: ["slowianie-rpg", "sheet", "item"],
+    position: { width: 520, height: 560 },
+    form: {
+      closeOnSubmit: false,
+      submitOnChange: true,
+    },
+  };
+
+  static PARTS = {
+    form: {
+      template: "systems/slowianie-rpg/templates/item/item-sheet.hbs",
+    },
+  };
+
+  async _prepareContext(options) {
+    const context = await super._prepareContext(options);
+    context.item = this.item;
+    context.system = this.item.system;
+    context.isTalent = this.item.type === "talent";
+    context.isEquipment = this.item.type === "equipment";
+    return context;
+  }
+}
+
 class SlowianieCharacterSheet extends SlowianieCharacterSheetBase {
   static DEFAULT_OPTIONS = {
     classes: ["slowianie-rpg", "sheet", "actor"],
-    position: { width: 880, height: 820 }, window: { resizable: true },
+    position: { width: 880, height: 820 },
+    window: { resizable: true },
     form: {
       closeOnSubmit: false,
       submitOnChange: true,
@@ -226,6 +324,20 @@ class SlowianieCharacterSheet extends SlowianieCharacterSheetBase {
           await deleteTalent.call(this, event, target);
         } catch (error) {
           slowianieReportError("Nie udało się usunąć talentu.", error);
+        }
+      },
+      addEquipment: async function (event, target) {
+        try {
+          await addEquipment.call(this, event, target);
+        } catch (error) {
+          slowianieReportError("Nie udało się dodać wyposażenia.", error);
+        }
+      },
+      deleteEquipment: async function (event, target) {
+        try {
+          await deleteEquipment.call(this, event, target);
+        } catch (error) {
+          slowianieReportError("Nie udało się usunąć wyposażenia.", error);
         }
       },
       rollSkill: async function (event, target) {
@@ -271,6 +383,16 @@ class SlowianieCharacterSheet extends SlowianieCharacterSheetBase {
         name: item.name,
         description: item.system.description ?? "",
       }));
+    context.equipment = this.actor.items
+      .filter((item) => item.type === "equipment")
+      .map((item) => ({
+        id: item.id,
+        name: item.name,
+        description: item.system.description ?? "",
+        quantity: item.system.quantity ?? 1,
+        weight: item.system.weight ?? 0,
+        price: item.system.price ?? "",
+      }));
     context.legacyTalents = this.actor.system.talents;
     context.isGM = game.user.isGM;
     context.editable = this.isEditable;
@@ -284,6 +406,7 @@ Hooks.once("init", () => {
   CONFIG.Actor.dataModels.character = SlowianieCharacterData;
   CONFIG.Item.dataModels.skill = SlowianieSkillData;
   CONFIG.Item.dataModels.talent = SlowianieTalentData;
+  CONFIG.Item.dataModels.equipment = SlowianieEquipmentData;
 
   foundry.applications.apps.DocumentSheetConfig.registerSheet(
     foundry.documents.Actor,
@@ -295,5 +418,24 @@ Hooks.once("init", () => {
       label: "Karta postaci — Słowianie RPG",
     },
   );
+  foundry.applications.apps.DocumentSheetConfig.registerSheet(
+    foundry.documents.Item,
+    game.system.id,
+    SlowianieItemSheet,
+    {
+      types: ["talent", "equipment"],
+      makeDefault: true,
+      label: "Karta przedmiotu — Słowianie RPG",
+    },
+  );
   console.log("Słowianie RPG | System gotowy");
+});
+
+Hooks.once("ready", async () => {
+  if (!game.user.isGM || game.users.activeGM?.id !== game.user.id) return;
+  try {
+    await ensureCompendia();
+  } catch (error) {
+    slowianieReportError("Nie udało się przygotować kompendiów Słowianie RPG.", error);
+  }
 });
