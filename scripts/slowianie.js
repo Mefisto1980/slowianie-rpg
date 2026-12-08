@@ -194,7 +194,7 @@ const SlowianieCharacterSheetBase = foundry.applications.api.HandlebarsApplicati
 class SlowianieCharacterSheet extends SlowianieCharacterSheetBase {
   static DEFAULT_OPTIONS = {
     classes: ["slowianie-rpg", "sheet", "actor"],
-    position: { width: 880, height: 820 },
+    position: { width: 880, height: 820 }, window: { resizable: true },
     form: {
       closeOnSubmit: false,
       submitOnChange: true,
