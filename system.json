@@ -2,7 +2,7 @@
   "id": "slowianie-rpg",
   "title": "Słowianie RPG — karta postaci i testy",
   "description": "Nieoficjalny system Foundry VTT z kartą postaci i mechaniką testu 2k6.",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "compatibility": {
     "minimum": 14,
     "verified": 14
