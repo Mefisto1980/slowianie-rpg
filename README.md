@@ -11,7 +11,8 @@ Nieoficjalny pakiet systemowy Foundry VTT z kartą postaci i obsługą testu zwy
 - rzut gracza `2k6 + atrybut + umiejętność + premia`,
 - rzut MG `2k6 + kara` (wartość początkowa kary: 6),
 - porównanie wyników; remis rozstrzygany na korzyść gracza,
-- wynik obu rzutów i rozstrzygnięcie publikowane na czacie Foundry.
+- wynik obu rzutów i rozstrzygnięcie publikowane na czacie Foundry,
+- możliwość zmiany rozmiaru okna karty; układ dostosowuje się do jego szerokości.
 
 ## Instalacja
 
