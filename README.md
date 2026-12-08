@@ -8,7 +8,8 @@ Nieoficjalny pakiet systemowy Foundry VTT z kartą postaci i obsługą testu zwy
 - dwukolumnowy, czarno-biały układ karty inspirowany drukowanymi formularzami,
 - pole na przekleństwo oraz listę talentów z osobną nazwą i opisem,
 - kompendia świata na talenty i wyposażenie; wpisy można przeciągać na kartę postaci,
-- wyposażenie z ilością, ciężarem, ceną/wartością i opisem,
+- wyposażenie z ilością, ciężarem, ceną/wartością, opisem i statystykami broni,
+- test ataku bronią z wyborem uniku lub parowania oraz automatycznym rzutem obrażeń po trafieniu,
 - pięć atrybutów: Krzepa, Zręczność, Duch, Umysł i Zmysły,
 - dodawanie własnych umiejętności oraz przypisywanie ich do atrybutów,
 - rzut gracza `2k6 + atrybut + umiejętność + premia`,
@@ -39,7 +40,11 @@ Treść, której nie ma w pakiecie, należy wprowadzać samodzielnie. Projekt ni
 
 ## Kompendia i wyposażenie
 
-Kompendia są tworzone puste. Dodaj do nich własne przedmioty typu **Talent** lub **Wyposażenie**, a następnie przeciągnij je z kompendium na kartę postaci. Wyposażenie na karcie można edytować i usuwać; jego cena/wartość jest polem tekstowym, aby można było użyć własnego systemu waluty.
+Kompendia są tworzone puste. Dodaj do nich własne przedmioty typu **Talent** lub **Wyposażenie**, a następnie przeciągnij je z kompendium na kartę postaci. Opis talentu w oknie przedmiotu zapisuje się przyciskiem **Zapisz opis i statystyki**.
+
+W wyposażeniu można ustawić umiejętność ataku, rodzaj obrażeń, kość broni, kość pocisku, premie i zasięg. Atak używa `2k6 + Zręczność + umiejętność broni + premia`. Po wybraniu jednego celu system pozwala obrońcy wybrać unik (`2k6 + Zręczność`) albo parowanie (`2k6 + Zręczność + umiejętność`). Remis sprzyja atakującemu. Bez wybranego celu wynik ataku trafia na czat do ręcznego rozstrzygnięcia.
+
+Po trafieniu system automatycznie rzuca obrażenia: broń do walki wręcz i rzucana dodaje Krzepę, a broń dystansowa dodaje kość pocisku. Stopień ochrony pancerza celu (SOP) należy odjąć od wyniku ręcznie. Cena/wartość wyposażenia pozostaje polem tekstowym, aby można było użyć własnego systemu waluty.
 
 ## Instalacja przez manifest
 
