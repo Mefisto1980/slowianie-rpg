@@ -90,11 +90,38 @@
         <span>Przekleństwo</span>
         <textarea name="system.curse" rows="3" placeholder="Opisz przekleństwo postaci">{{system.curse}}</textarea>
       </label>
-      <label class="sheet-field">
-        <span>Talenty (każdy w osobnym wierszu)</span>
-        <textarea name="system.talents" rows="3" placeholder="Wpisz każdy talent w osobnym wierszu">{{system.talents}}</textarea>
-      </label>
     </div>
+    <div class="panel-heading talent-heading">
+      <h3>Talenty</h3>
+      {{#if editable}}
+        <button type="button" class="sheet-button" data-action="addTalent">Dodaj talent</button>
+      {{/if}}
+    </div>
+    <div class="talent-list">
+      {{#each talents as |talent|}}
+        <article class="talent-row">
+          <label class="sheet-field">
+            <span>Nazwa talentu</span>
+            <input name="items.{{talent.id}}.name" type="text" value="{{talent.name}}" aria-label="Nazwa talentu">
+          </label>
+          <label class="sheet-field">
+            <span>Opis</span>
+            <textarea name="items.{{talent.id}}.system.description" rows="3" placeholder="Opisz działanie talentu">{{talent.description}}</textarea>
+          </label>
+          {{#if ../editable}}
+            <button type="button" class="icon-button" data-action="deleteTalent" data-item-id="{{talent.id}}" aria-label="Usuń talent">×</button>
+          {{/if}}
+        </article>
+      {{else}}
+        <p class="empty-talents">Nie dodano jeszcze talentów.</p>
+      {{/each}}
+    </div>
+    {{#if legacyTalents}}
+      <label class="sheet-field legacy-talents">
+        <span>Poprzednia lista talentów (przepisz do nowych pól, a potem usuń)</span>
+        <textarea name="system.talents" rows="3">{{legacyTalents}}</textarea>
+      </label>
+    {{/if}}
   </section>
 
   <section class="sheet-panel notes-panel">
