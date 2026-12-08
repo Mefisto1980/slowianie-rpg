@@ -211,6 +211,39 @@ async function deleteEquipment(event, target) {
   await this.actor.deleteEmbeddedDocuments("Item", [itemId]);
 }
 
+async function slowianieRollWeaponDamage(actor, weapon) {
+  const damageMode = weapon.system.damageMode;
+  const damageDie = weapon.system.damageDie;
+  const projectileDie = weapon.system.projectileDie;
+  const damageBonus = slowianieNumber(weapon.system.damageBonus ?? 0, "Premia do obrażeń");
+  const damageParts = [damageDie];
+  const damageData = { bonus: damageBonus };
+
+  if (damageMode === "ranged") {
+    damageParts.push(projectileDie);
+  } else {
+    damageData.strength = slowianieNumber(
+      actor.system.attributes?.krzepa ?? 0,
+      "Krzepa",
+    );
+    damageParts.push("@strength");
+  }
+  if (damageBonus) damageParts.push("@bonus");
+
+  const damageRoll = await new Roll(damageParts.join(" + "), damageData).evaluate();
+  const damageContent = await damageRoll.render();
+  const damageLabel = damageMode === "ranged"
+    ? `${damageDie} + ${projectileDie}${damageBonus ? " + premia" : ""}`
+    : `${damageDie} + Krzepa${damageBonus ? " + premia" : ""}`;
+
+  return {
+    roll: damageRoll,
+    content: `
+      <h4>Obrażenia (${slowianieEscapeHtml(damageLabel)}): ${damageRoll.total}</h4>
+      ${damageContent}`,
+  };
+}
+
 async function saveItem(event) {
   event.preventDefault();
   const nameInput = this.element.querySelector('[name="name"]');
@@ -388,31 +421,14 @@ async function rollWeaponAttack(event, target) {
       <strong class="slowianie-roll-result ${hit ? "is-success" : "is-failure"}">${hit ? "Trafienie" : "Atak odparty"}</strong>`;
 
     if (hit) {
-      const damageParts = [damageDie];
-      const damageData = { bonus: damageBonus };
-      if (damageMode === "ranged") {
-        damageParts.push(projectileDie);
-      } else {
-        damageData.strength = slowianieNumber(
-          this.actor.system.attributes?.krzepa ?? 0,
-          "Krzepa",
-        );
-        damageParts.push("@strength");
-      }
-      if (damageBonus) damageParts.push("@bonus");
-
-      const damageRoll = await new Roll(damageParts.join(" + "), damageData).evaluate();
-      const damageContent = await damageRoll.render();
-      const damageLabel = damageMode === "ranged"
-        ? `${damageDie} + ${projectileDie}${damageBonus ? " + premia" : ""}`
-        : `${damageDie} + Krzepa${damageBonus ? " + premia" : ""}`;
-      content += `
-        <h4>Obrażenia (${slowianieEscapeHtml(damageLabel)}): ${damageRoll.total}</h4>
-        ${damageContent}
+      const damage = await slowianieRollWeaponDamage(this.actor, weapon);
+      content += `${damage.content}
         <p>Uwzględnij stopień ochrony pancerza celu.</p>`;
     }
   } else {
     content += `<p>Brak rozstrzygnięcia obrony — porównaj wynik z obroną celu ręcznie. Remis sprzyja atakującemu.</p>`;
+    const damage = await slowianieRollWeaponDamage(this.actor, weapon);
+    content += damage.content;
   }
   content += "</section>";
 
