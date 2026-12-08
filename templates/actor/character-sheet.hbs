@@ -67,7 +67,7 @@
         {{#each skills as |skill|}}
           <div class="skill-row" data-skill-row>
             <input class="skill-name" name="items.{{skill.id}}.name" type="text" value="{{skill.name}}" aria-label="Nazwa umiejętności">
-            <select name="items.{{skill.id}}.system.attribute" data-dtype="String" aria-label="Atrybut umiejętności">
+            <select class="skill-attribute" name="items.{{skill.id}}.system.attribute" data-dtype="String" aria-label="Atrybut umiejętności">
               {{selectOptions ../attributeOptions selected=skill.attribute}}
             </select>
             <input class="skill-value" name="items.{{skill.id}}.system.value" type="number" step="1" value="{{skill.value}}" data-dtype="Number" aria-label="Wartość umiejętności">
