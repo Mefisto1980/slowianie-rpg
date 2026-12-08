@@ -551,7 +551,7 @@ class SlowianieCharacterSheet extends SlowianieCharacterSheetBase {
     window: { resizable: true },
     form: {
       closeOnSubmit: false,
-      submitOnChange: true,
+      submitOnChange: false,
     },
     actions: {
       addSkill: async function (event, target) {
@@ -630,11 +630,20 @@ class SlowianieCharacterSheet extends SlowianieCharacterSheetBase {
   async _onChangeForm(formConfig, event) {
     const target = event.target;
     if (!(target instanceof HTMLInputElement || target instanceof HTMLSelectElement || target instanceof HTMLTextAreaElement)) {
-      await super._onChangeForm(formConfig, event);
       return;
     }
-    if (!target.name?.startsWith("items.")) {
-      await super._onChangeForm(formConfig, event);
+
+    if (target.name === "name") {
+      if (target.value.trim()) await this.actor.update({ name: target.value });
+      return;
+    }
+
+    if (!target.name?.startsWith("items.") && target.name?.startsWith("system.")) {
+      let value = target.value;
+      if (target.dataset.dtype === "Number" || target.type === "number") {
+        value = slowianieNumber(target.value, target.getAttribute("aria-label") || "Wartość");
+      }
+      await this.actor.update({ [target.name]: value });
       return;
     }
 
