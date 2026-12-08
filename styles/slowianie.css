@@ -1,5 +1,5 @@
 .slowianie-rpg.sheet.actor {
-  min-width: 680px;
+  min-width: 0;
 }
 
 .slowianie-sheet {
@@ -7,8 +7,10 @@
   flex-direction: column;
   gap: 14px;
   padding: 14px;
+  min-width: 0;
   color: #24231f;
   font-family: "Signika", sans-serif;
+  container-type: inline-size;
 }
 
 .slowianie-sheet h2 {
@@ -285,11 +287,7 @@
   font-size: 0.85rem;
 }
 
-@media (max-width: 760px) {
-  .slowianie-rpg.sheet.actor {
-    min-width: 0;
-  }
-
+@container (max-width: 760px) {
   .sheet-columns {
     grid-template-columns: 1fr;
   }
@@ -319,6 +317,52 @@
 
   .talent-row .icon-button {
     grid-column: 2;
+    grid-row: 1;
+  }
+}
+
+@container (max-width: 520px) {
+  .sheet-header {
+    grid-template-columns: 72px minmax(0, 1fr);
+    gap: 8px;
+  }
+
+  .profile-image {
+    width: 72px;
+    height: 96px;
+  }
+
+  .profile-grid,
+  .roll-modifiers {
+    grid-template-columns: 1fr;
+  }
+
+  .skill-row {
+    grid-template-columns: minmax(0, 1fr) 50px 48px;
+  }
+
+  .skill-name {
+    grid-column: 1 / 3;
+    grid-row: 1;
+  }
+
+  .skill-attribute {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .skill-value {
+    grid-column: 2;
+    grid-row: 2;
+  }
+
+  .skill-row .roll-button {
+    grid-column: 3;
+    grid-row: 2;
+  }
+
+  .skill-row .icon-button {
+    grid-column: 3;
     grid-row: 1;
   }
 }
