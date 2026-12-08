@@ -25,6 +25,78 @@
         <span>Cena / wartość</span>
         <input name="system.price" type="text" value="{{system.price}}">
       </label>
+      <label class="sheet-field">
+        <span>Umiejętność ataku</span>
+        <input name="system.attackSkill" type="text" value="{{system.attackSkill}}" placeholder="np. Broń jednoręczna">
+      </label>
+      <label class="sheet-field">
+        <span>Rodzaj obrażeń</span>
+        <select name="system.damageMode" data-dtype="String">
+          {{selectOptions damageModes selected=system.damageMode}}
+        </select>
+      </label>
+      <label class="sheet-field">
+        <span>Kość obrażeń broni</span>
+        <select name="system.damageDie" data-dtype="String">
+          {{selectOptions damageDice selected=system.damageDie}}
+        </select>
+      </label>
+      <label class="sheet-field">
+        <span>Kość obrażeń pocisku</span>
+        <select name="system.projectileDie" data-dtype="String">
+          {{selectOptions damageDice selected=system.projectileDie}}
+        </select>
+      </label>
+      <label class="sheet-field">
+        <span>Premia do ataku</span>
+        <input name="system.attackBonus" type="number" step="1" value="{{system.attackBonus}}" data-dtype="Number">
+      </label>
+      <label class="sheet-field">
+        <span>Premia do obrażeń</span>
+        <input name="system.damageBonus" type="number" step="1" value="{{system.damageBonus}}" data-dtype="Number">
+      </label>
+      <label class="sheet-field">
+        <span>Zasięg (m)</span>
+        <input name="system.range" type="number" min="0" step="0.1" value="{{system.range}}" data-dtype="Number">
+      </label>
+      <label class="sheet-field item-description">
+        <span>Opis</span>
+        <textarea name="system.description" rows="8">{{system.description}}</textarea>
+      </label>
+    </div>
+  {{/if}}
+
+  {{#if editable}}
+    <button type="button" class="sheet-button" data-action="saveItem">Zapisz opis i statystyki</button>
+  {{/if}}
+</form>
+<form class="{{cssClass}} slowianie-item-sheet" autocomplete="off">
+  <label class="sheet-field item-name">
+    <span>Nazwa</span>
+    <input name="name" type="text" value="{{item.name}}" required>
+  </label>
+
+  {{#if isTalent}}
+    <label class="sheet-field item-description">
+      <span>Opis talentu</span>
+      <textarea name="system.description" rows="8">{{system.description}}</textarea>
+    </label>
+  {{/if}}
+
+  {{#if isEquipment}}
+    <div class="item-equipment-fields">
+      <label class="sheet-field">
+        <span>Ilość</span>
+        <input name="system.quantity" type="number" min="0" step="1" value="{{system.quantity}}" data-dtype="Number">
+      </label>
+      <label class="sheet-field">
+        <span>Ciężar</span>
+        <input name="system.weight" type="number" min="0" step="0.1" value="{{system.weight}}" data-dtype="Number">
+      </label>
+      <label class="sheet-field">
+        <span>Cena / wartość</span>
+        <input name="system.price" type="text" value="{{system.price}}">
+      </label>
       <label class="sheet-field item-description">
         <span>Opis</span>
         <textarea name="system.description" rows="8">{{system.description}}</textarea>
