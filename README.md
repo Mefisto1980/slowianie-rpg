@@ -33,3 +33,8 @@ Jeśli postać ma talenty zapisane wcześniej jako wielowierszowa lista, pozosta
 Treść, której nie ma w pakiecie, należy wprowadzać samodzielnie. Projekt nie importuje ani nie przetwarza podręcznika PDF.
 
 Zawartość karty przewija się w pionie i poziomie, gdy nie mieści się w oknie.
+
+## Instalacja przez manifest
+
+W instalatorze systemów Foundry wklej adres manifestu:
+https://raw.githubusercontent.com/zygmuntdanczuk-jpg/slowianie-rpg/main/system.json
