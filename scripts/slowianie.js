@@ -92,21 +92,43 @@ async function rollSkill(event, target) {
     throw new Error("Nie znaleziono wybranej umiejętności.");
   }
 
-  const attributeKey = skill.system.attribute;
+  const skillRow = target.closest("[data-skill-row]");
+  const skillNameInput = skillRow?.querySelector(".skill-name");
+  const skillAttributeInput = skillRow?.querySelector(".skill-attribute");
+  const skillValueInput = skillRow?.querySelector(".skill-value");
+  if (!skillRow || !skillNameInput || !skillAttributeInput || !skillValueInput) {
+    throw new Error("Nie udało się odczytać danych wybranej umiejętności z karty.");
+  }
+
+  const skillName = skillNameInput.value;
+  const attributeKey = skillAttributeInput.value;
   const attribute = SLOWIANIE_ATTRIBUTES.find((entry) => entry.key === attributeKey);
   if (!attribute) {
     throw new Error("Wybierz prawidłowy atrybut dla tej umiejętności.");
+  }
+
+  const attributeInput = this.element.querySelector(
+    `[name="system.attributes.${attributeKey}"]`,
+  );
+  if (!attributeInput) {
+    throw new Error(`Nie znaleziono pola atrybutu ${attribute.label} na karcie.`);
   }
 
   const bonusInput = this.element.querySelector("[data-roll-bonus]");
   const penaltyInput = this.element.querySelector("[data-roll-penalty]");
   const bonus = slowianieNumber(bonusInput?.value || 0, "Premia gracza");
   const penalty = slowianieNumber(penaltyInput?.value || 6, "Kara MG");
-  const attributeValue = slowianieNumber(
-    this.actor.system.attributes?.[attributeKey] ?? 0,
-    attribute.label,
-  );
-  const skillValue = slowianieNumber(skill.system.value ?? 0, skill.name);
+  const attributeValue = slowianieNumber(attributeInput.value, attribute.label);
+  const skillValue = slowianieNumber(skillValueInput.value, skillName || "Umiejętność");
+
+  await this.actor.update({
+    [`system.attributes.${attributeKey}`]: attributeValue,
+  });
+  await skill.update({
+    name: skillName,
+    "system.attribute": attributeKey,
+    "system.value": skillValue,
+  });
 
   const playerRoll = await new Roll(
     "2d6 + @attribute + @skill + @bonus",
@@ -117,11 +139,11 @@ async function rollSkill(event, target) {
   const gmContent = await gmRoll.render();
   const success = playerRoll.total >= gmRoll.total;
   const resultLabel = success ? "Sukces" : "Porażka";
-  const skillName = slowianieEscapeHtml(skill.name);
+  const escapedSkillName = slowianieEscapeHtml(skillName);
   const attributeLabel = slowianieEscapeHtml(attribute.label);
   const content = `
     <section class="slowianie-roll-card">
-      <h3>Test zwyczajny: ${skillName}</h3>
+      <h3>Test zwyczajny: ${escapedSkillName}</h3>
       <p>Atrybut: ${attributeLabel} (${attributeValue}) · Umiejętność: ${skillValue} · Premia: ${bonus}</p>
       <div class="slowianie-roll-columns">
         <div><h4>Gracz · ${playerRoll.total}</h4>${playerContent}</div>
