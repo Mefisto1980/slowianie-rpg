@@ -5,7 +5,7 @@ Nieoficjalny pakiet systemowy Foundry VTT z kartą postaci i obsługą testu zwy
 ## Funkcje
 
 - karta postaci z polami pochodzenia, miejsca urodzenia, bóstwa opiekuńczego i profesji,
-- pola na przekleństwo oraz talenty postaci,
+- pole na przekleństwo oraz listę talentów z osobną nazwą i opisem,
 - pięć atrybutów: Krzepa, Zręczność, Duch, Umysł i Zmysły,
 - dodawanie własnych umiejętności oraz przypisywanie ich do atrybutów,
 - rzut gracza `2k6 + atrybut + umiejętność + premia`,
@@ -25,6 +25,8 @@ Pakiet deklaruje i weryfikuje zgodność z Foundry VTT 14. Karta korzysta z Appl
 
 ## Test
 
-Na karcie wybierz umiejętność i kliknij **Rzuć**. Premię gracza i karę MG można zmienić przed testem. Atrybut i wartość umiejętności są edytowane bezpośrednio na karcie. Przekleństwo oraz talenty są polami opisowymi i nie modyfikują rzutów automatycznie.
+Na karcie wybierz umiejętność i kliknij **Rzuć**. Premię gracza i karę MG można zmienić przed testem. Atrybut i wartość umiejętności są edytowane bezpośrednio na karcie. Dodawaj talenty przyciskiem **Dodaj talent** i wpisuj dla każdego nazwę oraz opis. Przekleństwo i talenty nie modyfikują rzutów automatycznie.
+
+Jeśli postać ma talenty zapisane wcześniej jako wielowierszowa lista, pozostają widoczne na karcie pod nową listą. Można je przepisać do osobnych wpisów, a następnie usunąć starą listę.
 
 Treść, której nie ma w pakiecie, należy wprowadzać samodzielnie. Projekt nie importuje ani nie przetwarza podręcznika PDF.
