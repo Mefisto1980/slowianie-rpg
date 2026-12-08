@@ -1,201 +1,37 @@
-.slowianie-rpg.sheet.actor {
-  min-width: 680px;
-}
 
-.slowianie-sheet {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-  padding: 14px;
-  color: #24231f;
-  font-family: "Signika", sans-serif;
-}
-
-.slowianie-sheet h2 {
-  margin: 0;
-  border-bottom: 1px solid #9a8b70;
-  font-family: "Signika", sans-serif;
-  font-size: 1.15rem;
-  font-weight: 700;
-}
-
-.sheet-header {
-  display: grid;
-  grid-template-columns: 118px minmax(0, 1fr);
-  gap: 14px;
-  align-items: stretch;
-}
-
-.profile-image {
-  width: 118px;
-  height: 142px;
-  border: 1px solid #887957;
-  border-radius: 4px;
-  object-fit: cover;
-  cursor: pointer;
-}
-
-.identity-fields {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.profile-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 8px 12px;
-}
-
-.sheet-field {
-  display: flex;
-  min-width: 0;
-  flex-direction: column;
-  gap: 3px;
-  font-size: 0.8rem;
-  font-weight: 700;
-}
-
-.sheet-field input,
-.skill-row input,
-.skill-row select,
-.notes-panel textarea {
-  width: 100%;
-  min-width: 0;
-  border: 1px solid #a69b84;
-  border-radius: 3px;
-  color: #24231f;
-  background: #fffdf6;
-}
-
-.sheet-field input,
-.skill-row input,
-.skill-row select {
-  height: 30px;
-  padding: 3px 6px;
-}
-
-.character-name input {
-  height: 38px;
-  font-size: 1.2rem;
-  font-weight: 700;
-}
-
-.sheet-columns {
-  display: grid;
-  grid-template-columns: minmax(190px, 0.72fr) minmax(0, 1.8fr);
-  gap: 14px;
-  align-items: start;
-}
-
-.sheet-panel {
-  padding: 11px;
-  border: 1px solid #a69b84;
-  border-radius: 4px;
-  background: rgba(235, 228, 210, 0.58);
-}
 
 .traits-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
-  margin-top: 9px;
+  grid-template-columns: minmax(0, 1fr);
 }
 
-.panel-heading {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
+.talent-heading {
+  margin-top: 14px;
+}
+
+.talent-heading h3 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.talent-list {
+  display: grid;
   gap: 8px;
-}
-
-.panel-hint {
-  margin: 5px 0 9px;
-  color: #625e54;
-  font-size: 0.78rem;
-}
-
-.attribute-list {
-  display: grid;
-  gap: 7px;
-}
-
-.attribute-field {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 62px;
-  align-items: center;
-  gap: 8px;
-  font-weight: 700;
-}
-
-.attribute-field input,
-.roll-modifiers input {
-  height: 31px;
-  padding: 3px 6px;
-  border: 1px solid #a69b84;
-  border-radius: 3px;
-  color: #24231f;
-  background: #fffdf6;
-  text-align: center;
-}
-
-.roll-modifiers {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(120px, 1fr));
-  gap: 8px;
-  margin: 7px 0 10px;
-}
-
-.skill-list {
-  display: grid;
-  gap: 6px;
-}
-
-.skill-row {
-  display: grid;
-  grid-template-columns: minmax(130px, 1fr) minmax(100px, 0.75fr) 60px 55px 28px;
-  gap: 6px;
-  align-items: center;
-}
-
-.sheet-button,
-.icon-button {
-  min-height: 30px;
-  border: 1px solid #66593f;
-  border-radius: 3px;
-  color: #fffaf0;
-  background: #5c4930;
-  cursor: pointer;
-}
-
-.sheet-button:hover,
-.icon-button:hover {
-  background: #75603f;
-}
-
-.roll-button {
-  font-weight: 700;
-}
-
-.icon-button {
-  padding: 0;
-  font-size: 1.15rem;
-}
-
-.empty-skills {
-  margin: 8px 0 2px;
-  color: #625e54;
-  font-style: italic;
-}
-
-.notes-panel textarea {
-  min-height: 94px;
   margin-top: 8px;
-  padding: 7px;
-  resize: vertical;
 }
 
-.traits-panel textarea {
+.talent-row {
+  display: grid;
+  grid-template-columns: minmax(150px, 0.8fr) minmax(0, 1.8fr) 28px;
+  gap: 8px;
+  align-items: start;
+  padding: 8px;
+  border: 1px solid #c1b69f;
+  border-radius: 3px;
+  background: rgba(255, 253, 246, 0.6);
+}
+
+.talent-row textarea,
+.legacy-talents textarea {
   width: 100%;
   min-width: 0;
   min-height: 72px;
@@ -207,55 +43,33 @@
   resize: vertical;
 }
 
-.slowianie-roll-card {
-  display: grid;
-  gap: 8px;
+.legacy-talents {
+  margin-top: 12px;
 }
 
-.slowianie-roll-card h3,
-.slowianie-roll-card h4,
-.slowianie-roll-card p {
-  margin: 0;
-}
-
-.slowianie-roll-columns {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
-}
-
-.slowianie-roll-result {
-  font-size: 1.1rem;
-}
-
-.slowianie-roll-result.is-success {
-  color: #28723c;
-}
-
-.slowianie-roll-result.is-failure {
-  color: #9b302b;
-}
-
-.slowianie-roll-note {
+.empty-talents {
+  margin: 8px 0 2px;
   color: #625e54;
-  font-size: 0.85rem;
+  font-style: italic;
 }
 
 @media (max-width: 760px) {
-  .slowianie-rpg.sheet.actor {
-    min-width: 0;
+  .talent-row {
+    grid-template-columns: minmax(0, 1fr) 25px;
   }
 
-  .sheet-columns {
-    grid-template-columns: 1fr;
+  .talent-row label:first-child {
+    grid-column: 1;
+    grid-row: 1;
   }
 
-  .traits-grid {
-    grid-template-columns: 1fr;
+  .talent-row label:nth-child(2) {
+    grid-column: 1 / -1;
+    grid-row: 2;
   }
 
-  .skill-row {
-    grid-template-columns: minmax(90px, 1fr) minmax(88px, 0.8fr) 48px 46px 25px;
-    gap: 4px;
+  .talent-row .icon-button {
+    grid-column: 2;
+    grid-row: 1;
   }
 }
