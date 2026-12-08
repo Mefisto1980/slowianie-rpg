@@ -176,6 +176,10 @@
   flex: 1 1 auto;
 }
 
+.equipment-heading h2 {
+  flex: 1 1 auto;
+}
+
 .talent-list {
   display: grid;
   gap: 8px;
@@ -213,6 +217,72 @@
   color: #24231f;
   background: #fff;
   resize: vertical;
+}
+
+.equipment-list {
+  display: grid;
+  gap: 8px;
+}
+
+.equipment-row {
+  display: grid;
+  grid-template-columns: minmax(100px, 1fr) 58px 72px minmax(90px, 0.9fr) 28px;
+  gap: 8px;
+  align-items: start;
+  padding: 8px 0;
+  border-bottom: 1px solid #b8b4a9;
+}
+
+.equipment-description {
+  grid-column: 1 / -1;
+}
+
+.equipment-description textarea,
+.slowianie-item-sheet textarea {
+  width: 100%;
+  min-width: 0;
+  padding: 7px;
+  border: 1px solid #77736a;
+  color: #24231f;
+  background: #fff;
+  resize: vertical;
+}
+
+.empty-equipment {
+  margin: 8px 0 2px;
+  color: #4f4d47;
+  font-style: italic;
+}
+
+.slowianie-item-sheet {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px;
+  color: #24231f;
+  background: #fffdf8;
+  container-type: inline-size;
+}
+
+.item-name input {
+  height: 38px;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.item-description textarea {
+  min-height: 120px;
+}
+
+.item-equipment-fields {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.item-equipment-fields .item-description {
+  grid-column: 1 / -1;
 }
 
 .panel-heading {
@@ -391,6 +461,11 @@
     grid-column: 2;
     grid-row: 1;
   }
+
+  .equipment-row {
+    grid-template-columns: minmax(90px, 1fr) 58px 68px minmax(80px, 0.8fr) 25px;
+    gap: 5px;
+  }
 }
 
 @container (max-width: 520px) {
@@ -436,5 +511,48 @@
   .skill-row .icon-button {
     grid-column: 3;
     grid-row: 1;
+  }
+
+  .equipment-row {
+    grid-template-columns: minmax(0, 1fr) 58px 25px;
+    gap: 5px;
+  }
+
+  .equipment-name {
+    grid-column: 1 / 3;
+    grid-row: 1;
+  }
+
+  .equipment-quantity {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .equipment-weight {
+    grid-column: 2;
+    grid-row: 2;
+  }
+
+  .equipment-price {
+    grid-column: 1 / -1;
+    grid-row: 3;
+  }
+
+  .equipment-row .icon-button {
+    grid-column: 3;
+    grid-row: 1;
+  }
+
+  .equipment-description {
+    grid-column: 1 / -1;
+    grid-row: 4;
+  }
+
+  .item-equipment-fields {
+    grid-template-columns: 1fr;
+  }
+
+  .item-equipment-fields .item-description {
+    grid-column: 1;
   }
 }
